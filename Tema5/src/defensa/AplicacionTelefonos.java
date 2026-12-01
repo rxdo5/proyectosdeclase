@@ -1,4 +1,4 @@
-package RicardoArroyoTarea1;
+package defensa;
 // RICARDO ARROYO ÍÑIGUEZ
 // IES ÁGORA
 import java.util.Scanner;
@@ -47,6 +47,10 @@ public class AplicacionTelefonos {
 
         int contador = 0;
         int aux = holderId;
+
+        if(holderId<0){
+            return false;
+        }
 
         while (aux > 0){ // SIN USAR STRING NO SE PUEDE EXCEPCIONAR A LOS QUE EMPIEZAN POR 0, EL DNI DEBE EMPEZAR POR 1 O MÁS
             contador++;
@@ -123,25 +127,26 @@ public class AplicacionTelefonos {
                     String company = sc.next();
 
                     int holderId;
-                    char holderIdLetter=0;
+                    char holderIdLetter;
 
                     do {
                         System.out.println("Introduzca el DNI (12345678 X):");
                         holderId = sc.nextInt();
-                        if (holderIdLetter==0){
-                            System.out.println("Introduzca la letra del DNI:");
-                        }
                         holderIdLetter = sc.next().toUpperCase().charAt(0);
 
                         if (verifyHolderId(holderId)){
                             System.out.println("Número del DNI válido!");
-                        } else System.out.println("Num. del DNI inválido, vuelva a intentarlo.");
+                        } else {
+                            System.out.println("Num. del DNI inválido, vuelva a intentarlo.");
+                        }
 
                         if (verifyHolderIdLetter(holderIdLetter)){
                             System.out.println("Letra del DNI válida!");
-                        } else System.out.println("Letra del DNI inválida, vuelva a intentarlo.");
+                        } else {
+                            System.out.println("Letra del DNI inválida, vuelva a intentarlo.");
+                        }
 
-                    } while (!verifyHolderId(holderId)&&!verifyHolderIdLetter(holderIdLetter));
+                    } while (!verifyHolderId(holderId) || !verifyHolderIdLetter(holderIdLetter));
 
                     int availableGb; // DEFENSA
 
@@ -171,7 +176,7 @@ public class AplicacionTelefonos {
                 case 3:
                     if (miMovil!=null){
                         miMovil.consumirGiga();
-                        miMovil.renovarTarifa();
+                        miMovil.renovarTarifa(sc);
                         miMovil.mostrar();
                         System.out.println("Num de móviles creados:"+Movil.getCounter());
                     } else System.out.println("Todavía no has creado ningún móvil...");

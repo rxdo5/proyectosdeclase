@@ -1,4 +1,4 @@
-package RicardoArroyoTarea1;
+package defensa;
 
 import java.util.Scanner;
 
@@ -118,18 +118,19 @@ public class Movil {
 
     // A PARTIR DE AQUÍ Y HASTA EL TO STRING DEFENSA
 
-    public void renovarTarifa(){
+    public void renovarTarifa(Scanner sc){
 
         if (getAvailableGb()==0){
 
             System.out.println("Introduzca el nuevo operador:");
-            setCompany(sc.next());
+            company=sc.next();
 
             System.out.println("Introduzca los GB a contratar:");
             int availableGb=sc.nextInt();
 
             if (AplicacionTelefonos.verifyAvailableGb(availableGb)){
                 System.out.println("GB contratados válidos!");
+                setCompany(company);
                 setAvailableGb(availableGb);
             } else System.out.println("GB contratados inválidos. Vuelva a intentalo.");
 
