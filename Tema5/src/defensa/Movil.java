@@ -1,8 +1,14 @@
-package defensa;
+package RicardoArroyoTarea1;
 
+import java.util.Scanner;
+
+// RICARDO ARROYO ÍÑIGUEZ
+// IES ÁGORA
 public class Movil {
 
     //ATRIBUTOS
+
+    Scanner sc=new Scanner(System.in);
 
     private int phoneNumber; // Número de teléfono
     private long imei; // IMEI
@@ -11,18 +17,23 @@ public class Movil {
     private String company; // Compañía, operador
     private int holderId; // DNI del titular
     private char holderIdLetter; // Letra del DNI
+    private int availableGb; // DEFENSA, GB de datos disponibles
+
+    private static int counter; // DEFENSA
 
     //CONSTRUCTORES
 
     public Movil(){
+        counter++; // DEFENSA
     }
 
     public Movil(int phoneNumber, String brand) {
         this.phoneNumber = phoneNumber;
         this.brand = brand;
+        counter++; // DEFENSA
     }
 
-    public Movil(int phoneNumber, long imei, String brand, String os, String company, int holderId, char holderIdLetter){
+    public Movil(int phoneNumber, long imei, String brand, String os, String company, int holderId, char holderIdLetter, int availableGb){
         this.phoneNumber = phoneNumber;
         this.imei = imei;
         this.brand = brand;
@@ -30,6 +41,7 @@ public class Movil {
         this.company = company;
         this.holderId = holderId;
         this.holderIdLetter = holderIdLetter;
+        counter++; // DEFENSA
     }
 
     //GETTERS
@@ -62,6 +74,14 @@ public class Movil {
         return holderIdLetter;
     }
 
+    public static int getCounter() {
+        return counter;
+    } // DEFENSA
+
+    public int getAvailableGb() {
+        return availableGb;
+    } // DEFENSA
+
     //SETTERS
 
     public void setPhoneNumber(int phoneNumber) {
@@ -92,17 +112,55 @@ public class Movil {
         this.holderIdLetter = holderIdLetter;
     }
 
-    public void setMovil(int phoneNumber, long imei, String brand, String os, String company, int holderId, char holderIdLetter){
-        this.phoneNumber = phoneNumber;
-        this.imei = imei;
-        this.brand = brand;
-        this.os = os;
-        this.company = company;
-        this.holderId = holderId;
-        this.holderIdLetter = holderIdLetter;
+    public void setAvailableGb(int availableGb) {
+        this.availableGb=availableGb;
+    } // DEFENSA
+
+    // A PARTIR DE AQUÍ Y HASTA EL TO STRING DEFENSA
+
+    public void renovarTarifa(){
+
+        if (getAvailableGb()==0){
+
+            System.out.println("Introduzca el nuevo operador:");
+            setCompany(sc.next());
+
+            System.out.println("Introduzca los GB a contratar:");
+            int availableGb=sc.nextInt();
+
+            if (AplicacionTelefonos.verifyAvailableGb(availableGb)){
+                System.out.println("GB contratados válidos!");
+                setAvailableGb(availableGb);
+            } else System.out.println("GB contratados inválidos. Vuelva a intentalo.");
+
+        }
+
     }
 
-    //TOSTRING
+    public void consumirGiga(){
+
+        if (getAvailableGb()>0){
+            setAvailableGb(getAvailableGb()-1);
+        } else if (getAvailableGb()==0){
+            System.out.println("No puede consumir gigas. Ha acabado su bono de datos.");
+        }
+
+    }
+
+    public void mostrar(){
+        System.out.println("*----Datos del teléfono----*");
+        System.out.println("*    Teléfono:\t"+getPhoneNumber());
+        System.out.println("*    IMEI:\t\t"+getImei());
+        System.out.println("*    Marca:\t\t"+getBrand());
+        System.out.println("*    SO:\t\t"+getOs());
+        System.out.println("*    Operador:\t"+getCompany());
+        System.out.println("*    DNI/NIF:\t"+getHolderId());
+        System.out.println("*    Letra DNI:\t"+getHolderIdLetter());
+        System.out.println("*    GB disp.:\t"+getAvailableGb());
+        System.out.println("*******************************");
+    }
+
+    //TO STRING
 
     @Override
     public String toString() {
@@ -114,6 +172,7 @@ public class Movil {
                 ", company='" + company + '\'' +
                 ", holderId='" + holderId + '\'' +
                 ", holderIdLetter='" + holderIdLetter + '\'' +
+                ", availableGb='" + availableGb + '\'' +
                 '}';
     }
 

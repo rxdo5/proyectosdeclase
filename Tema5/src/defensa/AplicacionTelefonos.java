@@ -1,5 +1,6 @@
-package defensa;
-
+package RicardoArroyoTarea1;
+// RICARDO ARROYO ÍÑIGUEZ
+// IES ÁGORA
 import java.util.Scanner;
 
 public class AplicacionTelefonos {
@@ -62,6 +63,12 @@ public class AplicacionTelefonos {
 
     }
 
+    public static boolean verifyAvailableGb(int availableGb){
+
+        return availableGb>=0&&availableGb<=100;
+
+    } // DEFENSA
+
     public static void main(String[] args) {
 
         int option;
@@ -74,7 +81,7 @@ public class AplicacionTelefonos {
             System.out.println("*----Menú de Aplicación Teléfonos----*");
             System.out.println("*    1. Crear móvil");
             System.out.println("*    2. Mostrar información del móvil");
-            System.out.println("*    3. ???");
+            System.out.println("*    3. Defensa");
             System.out.println("*    4. Salir");
 
             option=sc.nextInt();
@@ -136,27 +143,38 @@ public class AplicacionTelefonos {
 
                     } while (!verifyHolderId(holderId)&&!verifyHolderIdLetter(holderIdLetter));
 
-                    miMovil=new Movil(phoneNumber,imei,brand,os,company,holderId,holderIdLetter);
+                    int availableGb; // DEFENSA
+
+                    do {
+                        System.out.println("Introduzca los GB disponibles (0-100):");
+                        availableGb=sc.nextInt();
+
+                        if (verifyAvailableGb(availableGb)){
+                            System.out.println("Tamaño libre válido!");
+                        } else {
+                            System.out.println("Tamaño libre inválido. Vuelva a intentarlo.");
+                        }
+
+                    } while (!verifyAvailableGb(availableGb)); // DEFENSA
+
+                    miMovil=new Movil(phoneNumber,imei,brand,os,company,holderId,holderIdLetter,availableGb);
                     System.out.println("Nuevo móvil creado!");
 
                     break;
                 case 2:
                     if(miMovil!=null){
-                        System.out.println("*----Datos del teléfono----*");
-                        System.out.println("*    Teléfono:\t"+miMovil.getPhoneNumber());
-                        System.out.println("*    IMEI:\t\t"+miMovil.getImei());
-                        System.out.println("*    Marca:\t\t"+miMovil.getBrand());
-                        System.out.println("*    SO:\t\t"+miMovil.getOs());
-                        System.out.println("*    Operador:\t"+miMovil.getCompany());
-                        System.out.println("*    DNI/NIF:\t"+miMovil.getHolderId());
-                        System.out.println("*    Letra DNI:\t"+miMovil.getHolderIdLetter());
-                        System.out.println("*******************************");
+                        miMovil.mostrar();
                     } else {
                         System.out.println("Todavía no has creado ningún móvil...");
                     }
                     break;
                 case 3:
-                    System.out.println("???");
+                    if (miMovil!=null){
+                        miMovil.consumirGiga();
+                        miMovil.renovarTarifa();
+                        miMovil.mostrar();
+                        System.out.println("Num de móviles creados:"+Movil.getCounter());
+                    } else System.out.println("Todavía no has creado ningún móvil...");
                     break;
                 case 4:
                     break;
