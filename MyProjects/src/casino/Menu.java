@@ -53,7 +53,7 @@ public class Menu {
                     ChickenRoad.start(sessionBalance,sc);
                 }
             }
-            default -> System.out.println("\nIntroduzca una opción válida...\n");
+            default -> System.out.println("\nInvalid option.\n");
         } // close switch
 
     } // close selectCasinoOption();

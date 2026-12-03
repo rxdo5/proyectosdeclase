@@ -1,6 +1,7 @@
 package main;
 
 import bank.Account;
+import work.Work;
 
 import java.util.Scanner;
 
@@ -29,7 +30,8 @@ public class Main {
                 *========= MENÚ =========*
                 * 1. Banking access      *
                 * 2. Play casino         *
-                * 3. Exit                *
+                * 3. Work                *
+                * 4. Exit                *
                 *========================*
                 """);
 
@@ -41,10 +43,19 @@ public class Main {
                 case 1 -> Account.loginMenu(sc);
                 case 2 -> casino.Menu.showMenu(sc);
                 case 3 -> {
-                    System.out.println("Gracias; vuelva pronto!");
+
+                    if (Account.getTest()!=null){
+
+
+
+                    } else System.out.println("No existing account. Register first.");
+
+                }
+                case 4 -> {
+                    System.out.println("Thanks; come again soon!");
                     System.exit(0);
                 }
-                default -> System.out.println("\nIntroduzca una opción válida...\n");
+                default -> System.out.println("\nInvalid option.\n");
             } // close switch
 
     } // close selectOption();
