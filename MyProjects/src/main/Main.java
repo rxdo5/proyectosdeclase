@@ -1,7 +1,6 @@
 package main;
 
 import bank.Account;
-import work.Work;
 
 import java.util.Scanner;
 
@@ -40,13 +39,13 @@ public class Main {
     private static void selectOption(int option, Scanner sc){
 
             switch (option) {
-                case 1 -> Account.loginMenu(sc);
+                case 1 -> Account.showLoginMenu(sc);
                 case 2 -> casino.Menu.showMenu(sc);
                 case 3 -> {
 
                     if (Account.getTest()!=null){
 
-
+                        work.Menu.showMenu(sc);
 
                     } else System.out.println("No existing account. Register first.");
 

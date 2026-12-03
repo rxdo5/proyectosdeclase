@@ -17,7 +17,7 @@ public class Account {
 
     private static Account test = null;
 
-    public static void loginMenu(Scanner sc){
+    public static void showLoginMenu(Scanner sc){
 
         while (true) {
 
