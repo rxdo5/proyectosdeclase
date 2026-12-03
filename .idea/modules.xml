@@ -2,10 +2,14 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/OwnProjects/bank/Bank.iml" filepath="$PROJECT_DIR$/OwnProjects/bank/Bank.iml" />
+      <module fileurl="file://$PROJECT_DIR$/OwnProjects/Casino/Casino.iml" filepath="$PROJECT_DIR$/OwnProjects/Casino/Casino.iml" />
+      <module fileurl="file://$PROJECT_DIR$/MyProjects/MyProjects.iml" filepath="$PROJECT_DIR$/MyProjects/MyProjects.iml" />
       <module fileurl="file://$PROJECT_DIR$/Tema2/Tema2.iml" filepath="$PROJECT_DIR$/Tema2/Tema2.iml" />
       <module fileurl="file://$PROJECT_DIR$/Tema3/Tema3.iml" filepath="$PROJECT_DIR$/Tema3/Tema3.iml" />
       <module fileurl="file://$PROJECT_DIR$/Tema4/Tema4.iml" filepath="$PROJECT_DIR$/Tema4/Tema4.iml" />
       <module fileurl="file://$PROJECT_DIR$/Tema5/Tema5.iml" filepath="$PROJECT_DIR$/Tema5/Tema5.iml" />
+      <module fileurl="file://$PROJECT_DIR$/OwnProjects/main/main.iml" filepath="$PROJECT_DIR$/OwnProjects/main/main.iml" />
       <module fileurl="file://$PROJECT_DIR$/proyectosdeclase.iml" filepath="$PROJECT_DIR$/proyectosdeclase.iml" />
     </modules>
   </component>
