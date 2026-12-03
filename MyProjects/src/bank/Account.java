@@ -124,7 +124,7 @@ public class Account {
         switch (option) {
             case 1 -> deposit(sc);
             case 2 -> withdraw(sc);
-            case 3 -> System.out.println("Balance: "+test.getBalance()+"$");
+            case 3 -> System.out.printf("Balance: %.2f$%n", test.getBalance());
             default -> System.out.println("\nIntroduzca una opción válida...\n");
         } // close switch
 
@@ -202,7 +202,7 @@ public class Account {
 
     public void setBalance(double balance) {
 
-        if (balance>0){
+        if (balance>=0){
             this.balance = balance;
         }
 

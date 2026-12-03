@@ -12,7 +12,7 @@ public abstract class Games {
         while (bet > sessionBalance || bet <= 0) {
 
             if (bet == -1) {
-                return 0;
+                return -1;
             }
 
             if (bet < 0) {

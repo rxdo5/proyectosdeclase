@@ -31,27 +31,6 @@ public class Menu {
 
     }
 
-    private static double selectSessionLimit(Scanner sc){
-
-        if (Account.getTest()==null){
-            System.out.println("No existing account; login first");
-            return 0.0;
-        }
-
-        System.out.println("Set session limit:");
-        double sessionBalance=sc.nextDouble();
-
-        if (sessionBalance<=Account.getTest().getBalance()) {
-
-            Account.getTest().setBalance(Account.getTest().getBalance()-sessionBalance);
-            return sessionBalance;
-
-        } else System.out.println("Insufficient balance!");
-
-        return 0.0;
-
-    }
-
     private static void selectCasinoOption(int option,Scanner sc){
 
         switch (option) {
@@ -71,5 +50,26 @@ public class Menu {
         } // close switch
 
     } // close selectLoginOption();
+
+    private static double selectSessionLimit(Scanner sc){
+
+        if (Account.getTest()==null){
+            System.out.println("No existing account; login first");
+            return 0.0;
+        }
+
+        System.out.println("Set session limit:");
+        double sessionBalance=sc.nextDouble();
+
+        if (sessionBalance<=Account.getTest().getBalance()) {
+
+            Account.getTest().setBalance(Account.getTest().getBalance()-sessionBalance);
+            return sessionBalance;
+
+        } else System.out.println("Insufficient balance, try again.");
+
+        return 0.0;
+
+    }
 
 }
