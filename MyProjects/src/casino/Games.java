@@ -6,7 +6,7 @@ public abstract class Games {
 
     public static double setBet(double sessionBalance, Scanner sc) {
 
-        System.out.println("Place your bet:");
+        System.out.println("Place your bet (or -1 to quit):");
         double bet = sc.nextDouble();
 
         while (bet > sessionBalance || bet <= 0) {

@@ -11,6 +11,12 @@ public class ChickenRoad extends Games {
         double bet = setBet(sessionBalance, sc);
 
         if (bet == -1) {
+
+            // Return the session balance to the account
+            Account.getTest().setBalance(
+                    Account.getTest().getBalance() + sessionBalance
+            );
+
             return;
         }
 

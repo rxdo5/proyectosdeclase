@@ -135,6 +135,11 @@ public class Account {
         System.out.println("How much?");
         double quantity = sc.nextDouble();
 
+        if (quantity <= 0) {
+            System.out.println("The amount must be higher than 0.");
+            return;
+        }
+
         test.setBalance(test.getBalance() + quantity);
 
         System.out.println("New balance: " + test.getBalance());
@@ -150,6 +155,11 @@ public class Account {
 
         System.out.println("How much?");
         double quantity = sc.nextDouble();
+
+        if (quantity <= 0) {
+            System.out.println("The amount must be higher than 0.");
+            return;
+        }
 
         System.out.println(quantity > test.getBalance() ? "Insufficient balance!" : "Withdrawal successful!");
         test.setBalance(quantity > test.getBalance() ? test.getBalance() : test.getBalance() - quantity);

@@ -42,7 +42,7 @@ public class Main {
                 case 2 -> casino.Menu.showMenu(sc);
                 case 3 -> {
                     System.out.println("Gracias; vuelva pronto!");
-                    System.exit(1);
+                    System.exit(0);
                 }
                 default -> System.out.println("\nIntroduzca una opción válida...\n");
             } // close switch

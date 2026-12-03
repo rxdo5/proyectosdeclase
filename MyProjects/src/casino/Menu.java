@@ -49,7 +49,7 @@ public class Menu {
             default -> System.out.println("\nIntroduzca una opción válida...\n");
         } // close switch
 
-    } // close selectLoginOption();
+    } // close selectCasinoOption();
 
     private static double selectSessionLimit(Scanner sc){
 
@@ -60,6 +60,11 @@ public class Menu {
 
         System.out.println("Set session limit:");
         double sessionBalance=sc.nextDouble();
+
+        if (sessionBalance<=0) {
+            System.out.println("The session limit must be higher than 0.");
+            return 0.0;
+        }
 
         if (sessionBalance<=Account.getTest().getBalance()) {
 
