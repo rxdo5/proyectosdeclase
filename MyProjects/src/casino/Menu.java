@@ -14,14 +14,15 @@ public class Menu {
                 
                 *========= MENÚ =========*
                 * 1. Roulette            *
-                * 2. Chicken road        *
-                * 3. Go back             *
+                * 2. Blackjack           *
+                * 3. Chicken road        *
+                * 4. Go back             *
                 *========================*
                 """);
 
             int option = sc.nextInt();
 
-            if (option == 3) {
+            if (option == 4) {
                 return;
             }
 
@@ -41,6 +42,12 @@ public class Menu {
                 }
             }
             case 2 -> {
+                double sessionBalance = selectSessionLimit(sc);
+                if (sessionBalance > 0.0) {
+                    Blackjack.start(sessionBalance,sc);
+                }
+            }
+            case 3 -> {
                 double sessionBalance = selectSessionLimit(sc);
                 if (sessionBalance > 0.0) {
                     ChickenRoad.start(sessionBalance,sc);
